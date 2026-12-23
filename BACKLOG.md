@@ -40,6 +40,10 @@ No active task.
 - how about embeddings? should i introduce them?
 
 ## Done
+- [x] ENG-010 Align CI triggers, contribution and release instructions with `main`. GitHub protection settings require separate approval.
+
+Earlier PR numbers and checks on `master` below refer to the pre-migration repository.
+
 - [x] SEC-F01 Snapshot cleanup and local privacy and secret checks. Historical exposure remains open under Next.
 - [x] ENG-009 Documentation consistency. Reconciled documentation, commands and backlog references in PRs #10 and #11. Both merged with passing hosted checks.
 - [x] COL-003 Correct JustJoinIT category filtering and pagination, isolate malformed offers and add regression tests.

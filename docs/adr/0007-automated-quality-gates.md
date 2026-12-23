@@ -15,7 +15,7 @@ Use a feature branch and PR for approved work. Verify locked dependency installa
 ## Alternatives
 
 Retrospective analysis:
-- Direct commits to master minimize ceremony and remove the pre-merge review and check opportunity.
+- Direct commits to the default branch minimize ceremony and remove the pre-merge review and check opportunity.
 - Manual validation is flexible but depends on consistent execution and environment setup.
 - GitFlow and mandatory multi-person approval add coordination that a single-maintainer project cannot reliably sustain.
 
@@ -25,7 +25,7 @@ Reviewers can inspect a focused diff and repeat local checks. CI takes time to r
 
 ## Current implementation
 
-ENG-001 established the baseline. ENG-002 and ENG-003 introduced hosted tests and Ruff. ENG-004 defined the branch and approval workflow, with the required `test` check verified on master. Detailed administrative settings are only partially evidenced. ENG-006 added locked installation.
+ENG-001 established the baseline. ENG-002 and ENG-003 introduced hosted tests and Ruff. ENG-004 defined the branch and approval workflow, with the required `test` check verified on the former `master` branch. ENG-010 targets `main` after migration. Verify required checks separately in the new repository’s branch protection settings. ENG-006 added locked installation.
 
 ## Reconsideration conditions
 

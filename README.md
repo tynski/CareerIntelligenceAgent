@@ -24,8 +24,8 @@ Set `REPOSITORY_URL` to your repository clone URL. Install the project's uv vers
 
 ```bash
 curl -LsSf https://astral.sh/uv/0.13.10/install.sh | sh
-git clone "$REPOSITORY_URL" job_search_agent
-cd job_search_agent
+git clone "$REPOSITORY_URL" CareerIntelligenceAgent
+cd CareerIntelligenceAgent
 uv sync --locked
 ```
 
@@ -245,7 +245,7 @@ URL:       https://example.com/job/senior-python-engineer
 ## Project Structure & Tests
 
 ```text
-job_search_agent/
+CareerIntelligenceAgent/
 ├── agent/
 │   ├── collectors/          # Platform collectors (JustJoinIT, NoFluffJobs)
 │   ├── collect.py           # Ingestion CLI
@@ -273,7 +273,7 @@ job_search_agent/
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for branch naming, pull requests, and the maintainer-approved merge workflow.
 
-GitHub Actions uses the pinned Python and locked dependencies to run Ruff and the complete test suite on Ubuntu for pushes to `master` and pull requests targeting `master`. Any failed check fails the job. The Actions log shows the coverage report, including missing lines and branches.
+GitHub Actions uses the pinned Python and locked dependencies to run Ruff and the complete test suite on Ubuntu for pushes to `main` and pull requests targeting `main`. Any failed check fails the job. The Actions log shows the coverage report, including missing lines and branches.
 
 Use the [local validation commands](CONTRIBUTING.md#validate-and-commit) to reproduce the checks. The suite uses synthetic listings, temporary SQLite databases, and mocked collector and LLM calls.
 

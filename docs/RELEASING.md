@@ -25,7 +25,7 @@ Review [security and privacy](SECURITY_AND_PRIVACY.md), including open follow-up
 
 ## Prepare a release PR
 
-1. Check that the working tree is clean, switch to `master`, and fast-forward from `origin/master`. For an approved release, create a dedicated branch such as `release/v0.2.0`. Use the usual PR and merge workflow for the branch.
+1. Check that the working tree is clean, switch to `main`, and fast-forward from `origin/main`. For an approved release, create a dedicated branch such as `release/v0.2.0`. Use the usual PR and merge workflow for the branch.
 2. With the [pinned uv release](../pyproject.toml) and the interpreter from [`.python-version`](../.python-version), set the approved project version. The commands below illustrate a future release.
 
    ```bash
@@ -37,7 +37,7 @@ Review [security and privacy](SECURITY_AND_PRIVACY.md), including open follow-up
    `uv version … --no-sync` updates project metadata and regenerates the lock without syncing the environment. Review the diff for unexpected direct or transitive changes. A version-only rehearsal with uv 0.13.10 changed only the project version and the lock's root project version. If package versions, sources, or hashes change, investigate and obtain approval before proceeding. Generate any lock updates through uv.
 3. Move the approved changelog entries into a version section with the approved date in `YYYY-MM-DD` format. Update applicable backlog, roadmap, and compatibility documentation. If scope or date changes, update the preparation PR and revalidate the revised candidate. If the PR already merged, use a follow-up PR before tagging and verify the resulting revision.
 4. Record the candidate commit SHA and run the [validation checks](#validate-the-release-candidate). Open the PR, verify hosted checks, and obtain explicit maintainer approval for merge.
-5. After merge, identify the exact release commit on `master` and verify its hosted `test` check. The PR check covers the PR candidate. The merged commit needs its own successful run.
+5. After merge, identify the exact release commit on `main` and verify its hosted `test` check. The PR check covers the PR candidate. The merged commit needs its own successful run.
 
 ## Validate the release candidate
 
@@ -59,13 +59,13 @@ When validating the runtime-only path, use a separate clean environment with `uv
 
 ## Verify and tag the release commit
 
-After explicit tagging authorization, set `release_tag`, `release_commit`, and `release_title` to the approved values. For example, the intended format is `v0.2.0` and `v0.2.0 — Engineering Foundation`. Derive the SHA from the merged preparation PR, then confirm the successful `master` push run is for that exact SHA.
+After explicit tagging authorization, set `release_tag`, `release_commit`, and `release_title` to the approved values. For example, the intended format is `v0.2.0` and `v0.2.0 — Engineering Foundation`. Derive the SHA from the merged preparation PR, then confirm the successful `main` push run is for that exact SHA.
 
 ```bash
-git switch master
-git pull --ff-only origin master
-git merge-base --is-ancestor "$release_commit" origin/master
-gh run list --workflow ci.yml --branch master --event push --commit "$release_commit"
+git switch main
+git pull --ff-only origin main
+git merge-base --is-ancestor "$release_commit" origin/main
+gh run list --workflow ci.yml --branch main --event push --commit "$release_commit"
 git tag --list "$release_tag"
 git ls-remote --tags origin "refs/tags/$release_tag" "refs/tags/${release_tag}^{}"
 ```
@@ -114,7 +114,7 @@ Current main-file copies do not provide a verified concurrent-write or WAL-safe 
 - [ ] Ruff linting and formatting pass.
 - [ ] Regression tests and coverage comparison pass.
 - [ ] Security and privacy review is documented, with critical issues contained.
-- [ ] Required PR checks and the hosted check on the exact `master` release commit pass. Record both SHAs.
+- [ ] Required PR checks and the hosted check on the exact `main` release commit pass. Record both SHAs.
 - [ ] The annotated tag resolves locally and remotely to the verified SHA.
 - [ ] GitHub Release notes and source archives are verified after publication.
 
