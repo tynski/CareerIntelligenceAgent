@@ -1,11 +1,11 @@
 # Development workflow
 
-`master` is the stable default branch. Work on one approved item from `BACKLOG.md` per branch. Start with a clean working tree and synchronize `master` before branching.
+`main` is the stable default branch. Work on one approved item from `BACKLOG.md` per branch. Start with a clean working tree and synchronize `main` before branching.
 
 ```bash
 git status
-git switch master
-git pull --ff-only origin master
+git switch main
+git pull --ff-only origin main
 git switch -c feature/ENG-XXX-description
 ```
 
@@ -100,30 +100,30 @@ git push -u origin HEAD
 pr_body=$(mktemp)
 cp .github/pull_request_template.md "$pr_body"
 ${EDITOR:-vi} "$pr_body"
-gh pr create --base master --title "ENG-XXX Description" --body-file "$pr_body"
+gh pr create --base main --title "ENG-XXX Description" --body-file "$pr_body"
 rm "$pr_body"
 gh pr checks --watch
 gh pr diff
 gh pr view
 ```
 
-Review the diff, resolve review conversations, and confirm the GitHub Actions `test` check passed for the current PR head. Obtain explicit maintainer approval before merging. For a solo maintainer, record the approval in the review discussion or task conversation.
+Review the diff, resolve review conversations, and confirm the GitHub Actions `test` check passed for the current PR head. Obtain explicit maintainer approval before merging. Record maintainer approval in the review discussion or task conversation. If GitHub requires an approving review, an eligible reviewer must also approve the PR on GitHub.
 
 ```bash
 gh pr merge --squash --delete-branch --subject "ENG-XXX Description"
-git switch master
-git pull --ff-only origin master
+git switch main
+git pull --ff-only origin main
 ```
 
 ## Recover safely
 
 - **Failed CI.** Read the failed step, reproduce it locally, and push a fix on the same feature branch. Rerun a job if its failure was transient. Recheck CI on the latest head before requesting merge approval.
-- **Merge conflict.** Start with a clean feature branch, run `git fetch origin`, then merge `origin/master` into the feature branch. Resolve and review conflicts, rerun checks, and push. Use `git merge --abort` to abandon the in-progress merge. Never force-push `master`.
+- **Merge conflict.** Start with a clean feature branch, run `git fetch origin`, then merge `origin/main` into the feature branch. Resolve and review conflicts, rerun checks, and push. Use `git merge --abort` to abandon the in-progress merge. Never force-push `main`.
 - **Abandoned branch.** Close the PR with the reason and preserve any commits or uncommitted changes you need. Remove the remote or local branch only after confirming the work can be discarded. A refusal from `git branch -d` means Git did not find the branch history merged into its comparison branch. Verify the work before any forced deletion, including after a squash merge.
-- **Broken master.** Open a revert or repair PR and use the normal review and CI path. If a stale required check blocks the repair, the maintainer can explicitly authorize a temporary settings change, record it, and restore and verify the requirement as soon as the repair passes.
+- **Broken main.** Open a revert or repair PR and use the normal review and CI path. If a stale required check blocks the repair, the maintainer can explicitly authorize a temporary settings change, record it, and restore and verify the requirement as soon as the repair passes.
 
-## GitHub settings
+## Target GitHub settings for solo maintenance
 
-The maintainer must explicitly approve settings changes. Under **Settings → General → Pull Requests**, enable squash merging with the PR title as the default squash message, disable merge commits and rebase merging, enable automatic deletion of merged head branches, and keep auto-merge disabled.
+Check the live rule before merging. The maintainer must explicitly approve settings changes. Under **Settings → General → Pull Requests**, enable squash merging with the PR title as the default squash message, disable merge commits and rebase merging, enable automatic deletion of merged head branches, and keep auto-merge disabled.
 
-Under **Settings → Branches**, configure a classic rule targeting `master`. Require a PR with zero required approving reviews, require the GitHub Actions `test` check, require conversation resolution and linear history, and enable **Do not allow bypassing the above settings**. Keep the up-to-date branch requirement, force pushes, and branch deletion disabled. Verify the saved rule and check source in GitHub before treating protection as active.
+Under **Settings → Branches**, configure a classic rule targeting `main`. Require a PR with zero required approving reviews, require the GitHub Actions `test` check, require conversation resolution and linear history, and enable **Do not allow bypassing the above settings**. Keep the up-to-date branch requirement, force pushes, and branch deletion disabled. Verify the saved rule and check source in GitHub before treating protection as active.

@@ -7,9 +7,9 @@ This log records changes relevant to users and maintainers. The historical funct
 ### Added
 
 - Added a mocked two-run pipeline regression test and reproducible line and branch coverage reporting. (ENG-001)
-- Added GitHub Actions validation for pushes and pull requests targeting `master`. (ENG-002)
+- Added GitHub Actions validation for pushes and pull requests targeting the original `master` branch. (ENG-002)
 - Added Ruff linting and formatting checks locally and in CI. (ENG-003)
-- Added a feature-branch, pull request, and maintainer approval workflow with a PR template and a required `test` check on `master`. (ENG-004)
+- Added a feature-branch, pull request, and maintainer approval workflow with a PR template and a required `test` check on the original `master` branch. (ENG-004)
 - Documented the approved product vision and strategic roadmap, current CLI architecture, and architectural decisions. The ADR for source-qualified listing identity remains proposed. (ENG-007A–C)
 - Added the changelog and manual release, upgrade, and rollback procedure. (ENG-008)
 
@@ -18,6 +18,8 @@ This log records changes relevant to users and maintainers. The historical funct
 - Replaced the pip requirements files with uv-managed, locked runtime and development environments. Development and CI use a pinned Python 3.14 patch. (ENG-006)
 
 ### Fixed
+
+- Restored CI for pushes and pull requests targeting `main` after migration. Updated development and release commands. (ENG-010)
 
 - Fixed JustJoinIT returning the same ten offers across categories. Collection now requests up to 50 offers each for Data, Python and DevOps. (COL-003)
 

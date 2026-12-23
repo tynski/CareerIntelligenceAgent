@@ -35,7 +35,7 @@ The functional milestone is achieved. This is not a claim that all identity, eli
 
 **Outcome:** A safe, repeatable and understandable environment for subsequent changes.
 
-Completed on master:
+Completed before migration on the former `master` branch:
 
 | Task | Result |
 | --- | --- |
@@ -52,6 +52,8 @@ Completed on master:
 | ENG-009 | Documentation, commands and backlog references reconciled. PRs #10 and #11 merged with passing hosted checks. |
 
 The latest verified ENG-006 hosted CI baseline is 86 passing tests, 87.0% line coverage, 82% combined line and branch coverage, and passing Ruff checks. The PR validation report also records 67.3% branch coverage.
+
+ENG-010 aligns CI and release commands with the migrated repository’s `main` branch. Verify the hosted `test` result for the release commit and the live protection rule separately. Earlier CI runs apply only to the original repository.
 
 **v0.2.0 readiness review (2026-12-22).** Hold release preparation. CI on master at 4f445d6 (actions/runs/51034471496) passed the lock check, clean locked installation, Ruff and tests. Development and recovery procedures are documented in [CONTRIBUTING.md](../CONTRIBUTING.md) and [RELEASING.md](RELEASING.md). The vision and roadmap are approved. [ADRs 0001–0009](adr/README.md) are accepted. The proposed identity change belongs to v0.3.
 

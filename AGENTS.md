@@ -58,10 +58,10 @@ Prepare `data/profile.yaml` from the resume separately for maintainer review. Th
 - Update uv.lock with dependency changes and validate with `uv lock --check` and `uv sync --locked` before committing.
 - Update affected documentation in the same PR. Follow the [documentation ownership guide](CONTRIBUTING.md#maintain-documentation), verify technical claims and examples, and label proposals clearly.
 - Curate BACKLOG.md file.
-- Synchronize master with a fast-forward before branching. Use one approved backlog task per feature branch and never implement feature work directly on master.
+- Synchronize main with a fast-forward before branching. Use one approved backlog task per feature branch and never implement feature work directly on main.
 - Keep changes small and focused. Preserve unrelated user changes. Run local Ruff checks and tests before committing.
 - Create a pull request for completed tasks and verify CI before recommending a merge. Obtain explicit maintainer approval before merging.
-- Never bypass CI or branch protection or force-push master.
+- Never bypass CI or branch protection or force-push main.
 - Never commit secrets, private configuration, candidate profiles, or production databases.
 - See CONTRIBUTING.md for branch names, PR review, and local commands.
 
