@@ -1,0 +1,19 @@
+# Synthetic example. Replace with reviewed facts and preferences before scoring.
+candidate:
+  name: Example Tester
+  contact:
+    phone: "+1 202 555 0142"
+    email: tester@example.test
+    github: github.com/example-test
+  headline: Builds fictional museum exhibits.
+targets:
+  roles: [Exhibit Developer]
+  work_types: [Employment]
+  locations: [Remote]
+skills:
+  languages:
+    - name: Lua
+  tools:
+    - name: Blender
+certifications: []
+education: []

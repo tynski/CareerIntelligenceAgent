@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      LITELLM_LOCAL_MODEL_COST_MAP: "True"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version-file: .python-version
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.13.10"
+          checksum: bf65ac1a0af10f92c522d91ac096c7c0a39657647b155577e7836c2cbbb4526c
+          require-checksums: true
+          download-from-astral-mirror: false
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - name: Check dependency lock
+        run: uv lock --check
+      - name: Install dependencies
+        run: uv sync --locked
+      - name: Lint Python code
+        run: uv run --locked ruff check .
+      - name: Check Python formatting
+        run: uv run --locked ruff format --check .
+      - name: Run tests with branch coverage
+        run: uv run --locked python -m coverage run --branch --source=agent,src -m pytest
+      - name: Report coverage
+        run: uv run --locked python -m coverage report -m
