@@ -46,4 +46,34 @@ git diff --staged --name-only
 git check-ignore -v -- .env.local resume.md jobs.db-wal jobs.sqlite3-shm
 ```
 
-GitHub Actions runs the quality and test checks. GitHub secret scanning, push protection, and Dependabot alerts can complement staged-diff review. Check their repository settings with maintainer access. An approved dependency audit should scan an isolated environment using package metadata.
+GitHub Actions runs the quality and test checks. The following security checks were run separately.
+
+## SEC-F06 security baseline
+
+On 2026-12-24, the audit covered CareerIntelligenceAgent at `0e976ce`. Secret scanning and push protection were enabled. Dependabot alerts were enabled during the review. GitHub reported zero open secret scanning alerts and zero open Dependabot alerts. Automatic security fixes remained disabled.
+
+| Check | Scope | Result |
+| --- | --- | --- |
+| Gitleaks 8.30.1 | Clean archive of all 68 tracked files | No findings |
+| Gitleaks 8.30.1 | All four commits reachable in a fresh mirror, including the pull request head | No findings |
+| uv 0.13.10 audit | 62 locked runtime packages | No known vulnerabilities or adverse project statuses |
+| uv 0.13.10 audit | 68 locked packages including development dependencies | No known vulnerabilities or adverse project statuses |
+
+### Repeat the checks
+
+Use a fresh mirror and an empty directory for the snapshot. Set `REPOSITORY_URL` to the remote clone URL. Run with a checksum-verified Gitleaks binary and the project’s pinned uv and Python versions.
+
+```bash
+audit_dir=$(mktemp -d)
+git clone --mirror "$REPOSITORY_URL" "$audit_dir/repo.git"
+mkdir "$audit_dir/tree"
+git --git-dir="$audit_dir/repo.git" archive main | tar -x -C "$audit_dir/tree"
+gitleaks git --log-opts=--all --redact=100 "$audit_dir/repo.git"
+gitleaks dir --redact=100 "$audit_dir/tree"
+(cd "$audit_dir/tree" && uv audit --locked --no-dev)
+(cd "$audit_dir/tree" && uv audit --locked)
+```
+
+Check the security settings and open alerts separately in GitHub. Keep reports private. The mirror excludes unreachable objects and other repositories. Secret detection can miss personal data and unfamiliar credential formats. The experimental uv audit checks dependency metadata against available advisories. It does not evaluate application logic or unpublished vulnerabilities. Recheck when dependencies change and before release.
+
+No findings required remediation in this review. The maintainer should triage new alerts privately, revoke exposed credentials immediately and review affected dependency versions and available fixes before updating the lock. SEC-F01 remains a separate historical exposure review.
