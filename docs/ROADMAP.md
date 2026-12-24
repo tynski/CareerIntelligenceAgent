@@ -57,7 +57,7 @@ ENG-010 aligns CI and release commands with the migrated repository’s `main` b
 
 **v0.2.0 readiness review (2026-12-22).** Hold release preparation. CI on master at 4f445d6 (actions/runs/51034471496) passed the lock check, clean locked installation, Ruff and tests. Development and recovery procedures are documented in [CONTRIBUTING.md](../CONTRIBUTING.md) and [RELEASING.md](RELEASING.md). The vision and roadmap are approved. [ADRs 0001–0009](adr/README.md) are accepted. The proposed identity change belongs to v0.3.
 
-Before acceptance, confirm owners and priorities for open security risks, privately assess exposure and containment under SEC-F01, and record which SEC-F06 controls and scans have been verified. Review residual risks with the maintainer. The available evidence does not establish whether any critical issue remains uncontained.
+Before acceptance, confirm owners and priorities for open security risks, privately assess exposure and containment under SEC-F01, and review the [SEC-F06 audit results](SECURITY_AND_PRIVACY.md#sec-f06-security-baseline). Review residual risks with the maintainer. The available evidence does not establish whether any critical issue remains uncontained.
 
 Exit criteria: existing tests and CI pass; locked clean installation works; development and recovery procedures are documented; strategic documents and architecture decisions are approved; open security risks have owners and priorities and no known critical issue remains uncontained. Record release version and changelog after all gates pass.
 
@@ -68,7 +68,7 @@ Security findings are not closed by completion of the audit alone. Preserve the 
 | Follow-up | Proposed sequencing |
 | --- | --- |
 | SEC-F01 | Assess and contain any historical exposure promptly, before expanding disclosure or deployment. Escalate confirmed credential exposure immediately. |
-| SEC-F06 | Verify available repository controls and run approved dependency/secret scans; prioritize confirmed findings during foundation work and before deployment. |
+| SEC-F06 | Baseline verified on 2026-12-24. Recheck before release and prioritize confirmed findings. |
 | SEC-F02 | Derive candidate facts from reviewed inputs; prerequisite for trustworthy v0.4 ranking. |
 | SEC-F03 | Evaluate minimized scoring inputs and provider retention assumptions during v0.4. |
 | SEC-F04 | Sanitize reusable scoring-service exceptions before API, hosted or broader integrations. |

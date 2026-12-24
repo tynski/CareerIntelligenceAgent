@@ -28,6 +28,8 @@ This log records changes relevant to users and maintainers. The historical funct
 
 ### Security
 
+- Enabled Dependabot alerts and documented repeatable secret and locked dependency checks. (SEC-F06)
+
 - Replaced candidate-derived fixtures and examples with synthetic data. Historical exposure remains under review. (SEC-F01)
 - Profile generation now leaves target preferences empty and derives skills from the resume. Review preferences before replacing an existing profile. Scoring no longer assumes experience, seniority or a technology stack. Review private overrides and update explicit prompt versions for the revised rubric (default `v1.2`). Previously scored rows retain their scores. (SEC-F02)
 

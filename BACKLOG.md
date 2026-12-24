@@ -9,7 +9,6 @@ No active task.
 - [ ] SEC-F03 Minimize candidate information sent to cloud LLM providers. Compare scores and explanations on synthetic fixtures before replacing resume and profile text, and document provider retention assumptions.
 - [ ] SEC-F04 Sanitize exceptions at the future reusable scoring service boundary. Use synthetic markers to verify caller-visible errors, tracebacks, and persistence exclude raw payloads.
 - [ ] SEC-F05 Harden untrusted listing handling and prompt injection resistance. Add mocked tests for prompt boundaries, bounded inputs and outputs, strict response types, safe terminal rendering, and collector redirects and response limits.
-- [ ] SEC-F06 Verify GitHub secret scanning, push protection, and Dependabot alerts. Run approved secret and dependency vulnerability scanners and record coverage, limitations, and remediation.
 
 ### v0.3 — Reliable data pipeline
 
@@ -40,6 +39,7 @@ No active task.
 - how about embeddings? should i introduce them?
 
 ## Done
+- [x] SEC-F06 Verified GitHub security controls, enabled Dependabot alerts and recorded [secret and dependency audit results](docs/SECURITY_AND_PRIVACY.md#sec-f06-security-baseline).
 - [x] ENG-010 Align CI triggers, contribution and release instructions with `main`. GitHub protection settings require separate approval.
 
 Earlier PR numbers and checks on `master` below refer to the pre-migration repository.
