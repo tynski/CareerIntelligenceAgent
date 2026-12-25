@@ -1,6 +1,6 @@
 [project]
 name = "job-search-agent"
-version = "0.1.0"
+version = "0.2.0"
 description = "Personal job search and opportunity evaluation agent"
 requires-python = ">=3.14,<3.15"
 dependencies = [
