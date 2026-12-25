@@ -2,7 +2,7 @@
 
 Status: Approved
 
-Last reviewed: 2026-12-22
+Last reviewed: 2026-12-25
 
 Related: [Vision](VISION.md) · [Backlog](../BACKLOG.md) · [Security and privacy](SECURITY_AND_PRIVACY.md)
 
@@ -17,7 +17,7 @@ Deliver small vertical slices, preserve working functionality and validate each 
 | Milestone | Outcome | Status |
 | --- | --- | --- |
 | v0.1 — Functional MVP | Collect, filter, deduplicate, score, digest and track opportunities manually. | Capability achieved; formal release tag not asserted. |
-| v0.2 — Engineering foundation | Repeatable development, security baseline and documented direction. | Engineering tasks complete. Release acceptance pending. |
+| v0.2 — Engineering foundation | Repeatable development, security baseline and documented direction. | v0.2.0 in preparation. Final acceptance pending. |
 | v0.3 — Reliable data pipeline | Trustworthy opportunity identity, lifecycle, eligibility and collection. | Planned |
 | v0.4 — Intelligent ranking | Measured, explainable and privacy-conscious evaluation. | Planned |
 | v0.5 — Automated assistant and deployment | Reliable scheduled operation and actionable notifications. | Planned |
@@ -55,9 +55,9 @@ The latest verified ENG-006 hosted CI baseline is 86 passing tests, 87.0% line c
 
 ENG-010 aligns CI and release commands with the migrated repository’s `main` branch. Verify the hosted `test` result for the release commit and the live protection rule separately. Earlier CI runs apply only to the original repository.
 
-**v0.2.0 readiness review (2026-12-22).** Hold release preparation. CI on master at 4f445d6 (actions/runs/51034471496) passed the lock check, clean locked installation, Ruff and tests. Development and recovery procedures are documented in [CONTRIBUTING.md](../CONTRIBUTING.md) and [RELEASING.md](RELEASING.md). The vision and roadmap are approved. [ADRs 0001–0009](adr/README.md) are accepted. The proposed identity change belongs to v0.3.
+**v0.2.0 preparation (2026-12-25).** The maintainer approved release preparation. The [release scope and compatibility notes](../CHANGELOG.md) cover engineering work through ENG-010, COL-003, snapshot sanitization, removal of candidate defaults and SEC-F06. The migrated baseline at `abd676b` passed hosted CI. Local validation recorded 97 passing tests and 84% combined coverage. The vision, roadmap and [ADRs 0001–0009](adr/README.md) are approved. Source-qualified identity remains proposed for v0.3.
 
-Before acceptance, confirm owners and priorities for open security risks, privately assess exposure and containment under SEC-F01, and review the [SEC-F06 audit results](SECURITY_AND_PRIVACY.md#sec-f06-security-baseline). Review residual risks with the maintainer. The available evidence does not establish whether any critical issue remains uncontained.
+The maintainer owns residual risk review. The previous repository is private. Historical copies remain unverified under SEC-F01. The [SEC-F06 audit](SECURITY_AND_PRIVACY.md#sec-f06-security-baseline) found no actionable alerts. Review the priorities below and the [open backlog](../BACKLOG.md#next) before accepting the release. Approval to prepare does not authorize merge, tagging or publication. Follow the [release checklist](RELEASING.md) and verify CI on the exact merged commit.
 
 Exit criteria: existing tests and CI pass; locked clean installation works; development and recovery procedures are documented; strategic documents and architecture decisions are approved; open security risks have owners and priorities and no known critical issue remains uncontained. Record release version and changelog after all gates pass.
 
@@ -69,7 +69,7 @@ Security findings are not closed by completion of the audit alone. Preserve the 
 | --- | --- |
 | SEC-F01 | Assess and contain any historical exposure promptly, before expanding disclosure or deployment. Escalate confirmed credential exposure immediately. |
 | SEC-F06 | Baseline verified on 2026-12-24. Recheck before release and prioritize confirmed findings. |
-| SEC-F02 | Derive candidate facts from reviewed inputs; prerequisite for trustworthy v0.4 ranking. |
+| SEC-F02 | Verify ranking impact and search terms after removing candidate defaults, before v0.4 ranking changes. |
 | SEC-F03 | Evaluate minimized scoring inputs and provider retention assumptions during v0.4. |
 | SEC-F04 | Sanitize reusable scoring-service exceptions before API, hosted or broader integrations. |
 | SEC-F05 | Address untrusted inputs, bounded processing and safe rendering in v0.3/v0.4 before increased autonomy. |

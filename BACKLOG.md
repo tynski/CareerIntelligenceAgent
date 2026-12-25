@@ -1,7 +1,7 @@
 # Backlog
 
 ## Now
-No active task.
+- [ ] Prepare v0.2.0 Engineering Foundation. Review [release notes](CHANGELOG.md), validate the candidate and obtain maintainer acceptance. Follow the [release procedure](docs/RELEASING.md) for separate merge, tag and publication approvals.
 
 ## Next
 - [ ] SEC-F01 Follow-up on historical candidate data exposure. Confirm the affected Git references and copies privately, then obtain approval for any cleanup and verify the outcome.
